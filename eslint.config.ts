@@ -1,18 +1,18 @@
 import js from '@eslint/js'
+import nextPlugin from '@next/eslint-plugin-next'
 import { defineConfig } from 'eslint/config'
 import reactHooks from 'eslint-plugin-react-hooks'
-import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig(
-  { ignores: ['dist'] },
+  { ignores: ['.next', 'next-env.d.ts'] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,
       tseslint.configs.recommended,
       reactHooks.configs.flat.recommended,
-      reactRefresh.configs.vite,
+      nextPlugin.configs['core-web-vitals'],
     ],
   },
   {

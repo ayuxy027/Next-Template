@@ -1,1 +1,1 @@
-# React-Vite-Template
+# Next Template
